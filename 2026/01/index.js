@@ -29,8 +29,6 @@ async function getTopThree({ asc = false }) {
         : rightCount - leftCount;
     });
 
-  console.log([a, b, c])
-
   return a[0] * b[0] * c[0];
 }
 
