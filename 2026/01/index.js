@@ -8,7 +8,7 @@ async function getInput() {
     .map(i => Number(i));
 }
 
-async function p1() {
+async function getTopThree({ asc = false }) {
   const ids = await getInput();
   const counts = ids
     .reduce(
@@ -24,7 +24,9 @@ async function p1() {
       const [, leftCount] = left;
       const [, rightCount] = right;
 
-      return rightCount - leftCount;
+      return asc
+        ? leftCount - rightCount
+        : rightCount - leftCount;
     });
 
   console.log([a, b, c])
@@ -32,7 +34,12 @@ async function p1() {
   return a[0] * b[0] * c[0];
 }
 
+async function p1() {
+  return getTopThree({ asc: false });
+}
+
 async function p2() {
+  return getTopThree({ asc: true });
 }
 
 module.exports = async () => {
