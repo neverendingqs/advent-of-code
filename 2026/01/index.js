@@ -2,13 +2,42 @@ const { promises: fs } = require('fs');
 
 async function getInput() {
   return input = (await fs.readFile(`${__dirname}/input.txt`))
-    .toString();
+    .toString()
+    .trim()
+    .split(`\n`)
+    .map(i => Number(i));
+}
+
+async function getTopThree({ asc = false }) {
+  const ids = await getInput();
+  const counts = ids
+    .reduce(
+      (acc, id) => {
+        acc[id] = (acc[id] ?? 0) + 1
+        return acc;
+      },
+      {}
+    );
+
+  const [a, b, c] = Object.entries(counts)
+    .sort((left, right) => {
+      const [, leftCount] = left;
+      const [, rightCount] = right;
+
+      return asc
+        ? leftCount - rightCount
+        : rightCount - leftCount;
+    });
+
+  return a[0] * b[0] * c[0];
 }
 
 async function p1() {
+  return getTopThree({ asc: false });
 }
 
 async function p2() {
+  return getTopThree({ asc: true });
 }
 
 module.exports = async () => {
