@@ -1,7 +1,8 @@
 const { promises: fs } = require('fs');
 
 async function getInput() {
-	return input = (await fs.readFile(`${__dirname}/input.txt`));
+  return input = (await fs.readFile(`${__dirname}/input.txt`))
+    .toString();
 }
 
 async function p1() {
